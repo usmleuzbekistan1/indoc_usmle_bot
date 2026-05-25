@@ -31,7 +31,10 @@ def admin_only(func):
     async def wrapper(update: Update, context: ContextTypes.DEFAULT_TYPE):
         if not is_admin(update.effective_user.id):
             await update.message.reply_text(
-                "🚫 Siz admin emassiz. / You are not an admin."
+                f"🚫 Siz admin emassiz. / You are not an admin.\n"
+                f"Your ID: `{update.effective_user.id}`\n"
+                f"Admin IDs: `{ADMIN_IDS}`",
+                parse_mode="Markdown"
             )
             return ConversationHandler.END
         return await func(update, context)
